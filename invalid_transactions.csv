@@ -2,3 +2,9 @@ id,date,kind,category,amount,currency
 BAD001,2026-11-25,expense,food,-5.00,EUR
 BAD002,2026-02-30,expense,food,5.00,EUR
 BAD003,2026-11-25,expense,unknown,5.00,EUR
+BAD004,2026-11-26,expense,food,abc,EUR
+BAD005,26/11/2026,expense,food,5.00,EUR
+BAD006,2026-11-27,purchase,food,5.00,EUR
+BAD007,2026-11-27,expense,food,5.00,BTC
+DUP001,2026-11-28,expense,food,12.00,EUR
+DUP001,2026-11-28,expense,transport,3.00,EUR

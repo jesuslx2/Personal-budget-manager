@@ -1,0 +1,6 @@
+id,date,kind,category,amount,currency
+OLD001,2026-11-23,expense,food,18.5,EUR
+OLD002,2026-11-23,expense,transport,5.0,EUR
+OLD003,2026-11-25,income,salary,100.0,EUR
+OLD004,2026-11-25,expense,transport,2.0,EUR
+8508c2d9-d370-4848-861d-3c44d9606316,2026-11-25,expense,food,1.0,EUR

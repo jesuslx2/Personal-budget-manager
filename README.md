@@ -10,7 +10,9 @@ when you close and reopen the program.
 
 ## Getting started
 
-You need Python 3.10 or newer. There is nothing extra to install.
+This project is configured for Python 3.14 or newer and uses uv
+to install its dependencies. Practice 1 needs nothing extra.
+Practice 2 needs pandas.
 
 Open the terminal in the folder containing budget_manager.py.
 To see the available commands, run:
@@ -91,11 +93,128 @@ They use separate test data and do not change saved transactions.
 - validation.py checks transaction fields and values.
 - test_storage.py checks saving, loading, and damaged JSON.
 - test_validation.py checks valid and invalid transactions.
-- data/ contains valid and invalid CSV examples.
-- 
+- DATA/ contains valid and invalid CSV examples.
+
+## Practice 2: pandas analysis
+
+analysis.py reads a CSV file of transactions with pandas. It checks
+every row, lists the rows that are not valid and why, and then shows
+summaries using only the valid rows. Different currencies are never
+added together.
+
+### Setup
+
+```bash
+uv sync
+```
+
+### Analysing a file
+
+```bash
+uv run python analysis.py DATA/sample_transactions.csv
+```
+
+It prints how many rows are valid and invalid, the invalid rows with
+their line number and the reason, an overview per currency, a monthly
+summary, and the expense ranking with each category's percentage.
+If you leave out the file name, it uses DATA/sample_transactions.csv.
+
+### Filtering
+
+```bash
+uv run python analysis.py DATA/sample_transactions.csv --month 2026-11
+uv run python analysis.py DATA/sample_transactions.csv --category food
+uv run python analysis.py DATA/sample_transactions.csv --month 2026-11 --category food
+```
+
+### Exporting the reports
+
+```bash
+uv run python analysis.py DATA/sample_transactions.csv --export results
+```
+
+This saves two files in the results folder: monthly_summary.csv and
+category_ranking.csv. If you also use --month or --category, the
+exported reports only include the filtered transactions. The program
+checks that it will not write over the original transactions file.
+
+### Using the Practice 1 data (JSON)
+
+Practice 1 saves transactions in transactions.json. I chose to add a
+CSV export instead of making pandas read the JSON, so the analysis
+always works on CSV files:
+
+```bash
+uv run python analysis.py --from-json DATA/practice1_transactions.csv
+uv run python analysis.py DATA/practice1_transactions.csv
+```
+
+The export uses the same checks as Practice 1, and it will not
+overwrite a file that already exists.
+
+### Data rules
+
+A row is valid only if:
+
+- id is not empty and is not used by another row
+- date is a real date written as YYYY-MM-DD
+- kind is income or expense
+- category is food, transport, rent, leisure, salary or other
+- amount is a number greater than zero (not text, not inf)
+- currency is EUR, USD or GBP
+
+Values are not corrected automatically, so "Food" or "eur" are
+reported as invalid. If an ID appears twice, both rows are excluded,
+because the program cannot know which one is correct. Invalid rows
+are shown with their line number and reason, but they are not used
+in the analysis and the original file is never changed.
+
+If the file does not exist, or has only the header row, the program
+shows a clear error message instead of crashing.
+
+### Category percentage
+
+share_pct = category expenses / total expenses of the same currency
+x 100. The denominator is shown in the column currency_total_expenses.
+It uses the transactions being analysed, so with a filter it changes:
+for example with --category food, food is 100% of the expenses.
+If a currency has no expenses, the program shows N/A instead of
+dividing by zero.
+
+### Running the Practice 2 tests
+
+```bash
+uv run python test_analysis.py
+```
+
+The tests check:
+
+1. the overview totals for EUR and USD (normal summary)
+2. filtering by November and food
+3. the boundary cases: N/A when there are no expenses, and a file
+   with only a header
+4. the invalid file: 9 invalid rows, the right reasons, both
+   duplicate IDs flagged, and the file not changed
+5. exporting the reports and reading them back, and that the export
+   will not overwrite the original file
+
+The expected numbers were calculated by hand from the sample file.
+
+### Interpretation
+
+- Rent is the biggest expense: EUR 1,300 out of EUR 1,960, which is
+  66.33% of all EUR spending.
+- The EUR balance was almost the same both months: EUR 640 in
+  October and EUR 650 in November.
+
+Limitation: the data is only 24 made-up transactions over two months,
+so it does not show real spending habits. There is also no exchange
+rate, so EUR and USD cannot be combined into one total.
+
 ## What still needs improvement
 
-The program supports EUR only.
+The add command in Practice 1 only supports EUR. The CSV analysis
+accepts EUR, USD and GBP but does not convert between them.
 
 Amounts use Python floats, so small rounding differences
 are possible.
@@ -107,5 +226,7 @@ Python error messages.
 The program does not protect against two copies saving
 transactions at the same time.
 
-The CSV files in data/ are examples for review.
-The program currently loads transactions from JSON.
+Percentages are rounded to 2 decimals, so they can add up to 100.01.
+
+In the CSV analysis, values like "Food" with a capital letter are
+reported as invalid instead of being corrected.
