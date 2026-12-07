@@ -145,12 +145,11 @@ CSV export instead of making pandas read the JSON, so the analysis
 always works on CSV files:
 
 ```bash
-uv run python analysis.py --from-json DATA/practice1_transactions.csv
-uv run python analysis.py DATA/practice1_transactions.csv
+uv run python analysis.py --from-json DATA/fresh_export.csv
+uv run python analysis.py DATA/fresh_export.csv
 ```
-
-The export uses the same checks as Practice 1, and it will not
-overwrite a file that already exists.
+The export uses the same checks as Practice 1. Choose a filename
+that does not already exist, because existing files are not overwritten.
 
 ### Data rules
 
