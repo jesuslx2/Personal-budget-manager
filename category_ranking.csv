@@ -1,9 +1,0 @@
-currency,category,total_expenses,transactions,currency_total_expenses,share_pct
-EUR,rent,1300.0,2,1960.0,66.33
-EUR,food,300.0,6,1960.0,15.31
-EUR,leisure,140.0,2,1960.0,7.14
-EUR,other,115.0,2,1960.0,5.87
-EUR,transport,105.0,4,1960.0,5.36
-USD,leisure,120.0,1,195.5,61.38
-USD,food,45.5,1,195.5,23.27
-USD,transport,30.0,1,195.5,15.35
