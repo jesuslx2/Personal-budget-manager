@@ -4,6 +4,7 @@ I used ChatGPT to help me organize my ideas and work through
 Practice 2 step by step. It helped me write and correct code,
 implement pandas for checking and analysing transactions,
 and connect the new features to my Practice 1 budget manager.
+It also helped me with analysis.py, test_analysis.py, and project documentation.
 
 ChatGPT also suggested code, tests, and documentation.
 I entered and updated the code in PyCharm, ran the program
