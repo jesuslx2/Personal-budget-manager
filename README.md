@@ -229,3 +229,5 @@ Percentages are rounded to 2 decimals, so they can add up to 100.01.
 
 In the CSV analysis, values like "Food" with a capital letter are
 reported as invalid instead of being corrected.
+
+Reviewed project commit: 7e885ecc76227a7f6612f0ca91dde3a1a9e26671
